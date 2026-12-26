@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurali Youth Club</title>
+  <style>
+    :root {
+      --blue-dark: #0b2c5f;
+      --blue: #164e9f;
+      --blue-light: #e8f0fe;
+      --yellow: #facc15;
+      --yellow-dark: #eab308;
+      --yellow-soft: #fef9c3;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #dbe4f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--blue-dark);
+      border-bottom: 4px solid var(--yellow);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--yellow);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #f8fafc;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover { color: var(--yellow); }
+
+    .btn {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--blue-dark);
+      padding: 0.72rem 1.25rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--yellow-dark); }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-blue:hover { background: var(--blue-dark); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid var(--yellow);
+    }
+
+    .btn-outline:hover { background: rgba(250, 204, 21, 0.14); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 4.5rem 1.25rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 1.75rem;
+      color: #e2e8f0;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+    }
+
+    .section-alt {
+      background: var(--blue-light);
+      max-width: none;
+    }
+
+    .section-alt-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      color: var(--blue-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .underline {
+      width: 64px;
+      height: 4px;
+      background: var(--yellow);
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      max-width: 720px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+
+    .card.yellow-top { border-top-color: var(--yellow-dark); }
+
+    .card h3 {
+      margin-bottom: 0.45rem;
+      color: var(--blue-dark);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      counter-reset: step;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--yellow);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: grid;
+      gap: 1rem;
+      max-width: 700px;
+    }
+
+    label {
+      display: grid;
+      gap: 0.35rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--blue-dark);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font: inherit;
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--yellow);
+      border-color: var(--blue);
+    }
+
+    .status {
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-dark);
+      color: var(--blue-dark);
+      display: none;
+    }
+
+    .status a {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-link {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-link:hover { text-decoration: underline; }
+
+    footer {
+      background: var(--blue-dark);
+      color: #cbd5e1;
+      padding: 2.5rem 1.25rem;
+      border-top: 4px solid var(--yellow);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    footer a { color: var(--yellow); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#home">Kurali Youth Club</a>
+      <nav>
+        <ul>
+          <li><a href="#about">About &amp; Motives</a></li>
+          <li><a href="#how-to-register">How to Register</a></li>
+          <li><a href="#register">Register Now</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+      <!-- Opens Gmail directly in a new tab -->
+      <a
+        class="btn"
+        href="https://mail.google.com/mail/?view=cm&fs=1&to=kuraliyouthclub@gmail.com&su=Join%20Kurali%20Youth%20Club&body=Hi%20Kurali%20Youth%20Club%2C%0A%0AI%20want%20to%20join%20the%20club.%0AName%3A%20%0APhone%3A%20%0AInterested%20Wing%3A%20"
+        target="_blank"
+        rel="noopener"
+      >Join Now (Gmail)</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" style="max-width:none;">
+      <span class="badge">Kurali, Punjab</span>
+      <h1>Kurali Youth Club</h1>
+      <p>
+        Uniting the youth of Kurali with energy, purpose, and teamwork—driving sports,
+        community service, education, and positive local change.
+      </p>
+      <div class="hero-actions">
+        <a
+          class="btn"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=kuraliyouthclub@gmail.com&su=Kurali%20Youth%20Club%20Registration&body=Hi%20Kurali%20Youth%20Club%2C%0A%0AI%20would%20like%20to%20register.%0AName%3A%20%0APhone%3A%20%0AInterested%20Wing%3A%20"
+          target="_blank"
+          rel="noopener"
+        >Register Now via Gmail</a>
+        <a class="btn btn-outline" href="https://instagram.com/official_kurali_youth_club" target="_blank" rel="noopener">
+          DM @official_kurali_youth_club
+        </a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About Us &amp; Our Motives</h2>
+      <div class="underline"></div>
+      <p class="lead">
+        Kurali Youth Club is a community-driven group formed by young people who want to build
+        a stronger, healthier, and more supportive Kurali through action and leadership.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Unity &amp; Leadership</h3>
+          <p>Bringing students and young adults together to collaborate, take initiative, and grow as responsible leaders.</p>
+        </div>
+        <div class="card yellow-top">
+          <h3>Community Service</h3>
+          <p>Organizing clean-up drives, blood donation camps, plantation efforts, and local welfare activities.</p>
+        </div>
+        <div class="card">
+          <h3>Sports &amp; Fitness</h3>
+          <p>Encouraging an active, drug-free lifestyle through tournaments, group workouts, and youth sports events.</p>
+        </div>
+        <div class="card yellow-top">
+          <h3>Awareness &amp; Skills</h3>
+          <p>Hosting workshops, career guidance, and social awareness campaigns that benefit everyone in the area.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-to-register" class="section-alt">
+      <div class="section-alt-inner">
+        <h2>How to Register</h2>
+        <div class="underline"></div>
+        <p class="lead">
+          Joining Kurali Youth Club is simple. Follow these three steps to become an official member.
+        </p>
+        <div class="steps">
+          <div class="step">
+            <h3>Click Register or Fill Form</h3>
+            <p>Click <strong>Join Now</strong> above, or fill out the form below to pre-fill your details.</p>
+          </div>
+          <div class="step">
+            <h3>Send via Gmail or Instagram</h3>
+            <p>
+              Gmail opens with <strong>kuraliyouthclub@gmail.com</strong> already filled in—just hit Send.
+              Or DM <strong>@official_kurali_youth_club</strong> on Instagram.
+            </p>
+          </div>
+          <div class="step">
+            <h3>Confirmation &amp; Welcome</h3>
+            <p>Our team will reply with confirmation and share the date for our next Kurali meetup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="register">
+      <h2>Registration Form</h2>
+      <div class="underline"></div>
+      <p class="lead">
+        Fill this out and click the button—Gmail will open immediately with your details addressed to
+        <strong>kuraliyouthclub@gmail.com</strong>.
+      </p>
+      <form id="regForm">
+        <label>
+          Full Name
+          <input type="text" id="name" required placeholder="Enter your full name" />
+        </label>
+        <label>
+          Your Phone Number or Email
+          <input type="text" id="contactInput" required placeholder="+91... or you@example.com" />
+        </label>
+        <label>
+          Interested Wing
+          <select id="wing">
+            <option value="Sports & Fitness">Sports &amp; Fitness</option>
+            <option value="Community Service & Drives">Community Service &amp; Drives</option>
+            <option value="Events & Social Media">Events &amp; Social Media</option>
+            <option value="Awareness & Workshops">Awareness &amp; Workshops</option>
+          </select>
+        </label>
+        <label>
+          Why do you want to join? (Optional)
+          <textarea id="note" rows="3" placeholder="Tell us a little about yourself or how you'd like to help..."></textarea>
+        </label>
+        <button class="btn btn-blue" type="submit">Open Gmail &amp; Send Registration</button>
+        <div class="status" id="statusBox"></div>
+        <p class="note">
+          Prefer Instagram? DM <strong>@official_kurali_youth_club</strong> with your name and phone number.
+        </p>
+      </form>
+    </section>
+
+    <section id="contact" class="section-alt">
+      <div class="section-alt-inner">
+        <h2>Contact Us</h2>
+        <div class="underline"></div>
+        <p class="lead">
+          Click below to open Gmail directly and message us for registrations, events, or questions.
+        </p>
+        <div class="grid">
+          <div class="card yellow-top">
+            <h3>Gmail</h3>
+            <p>
+              <a
+                class="contact-link"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=kuraliyouthclub@gmail.com&su=Contact%20Kurali%20Youth%20Club"
+                target="_blank"
+                rel="noopener"
+              >
+                kuraliyouthclub@gmail.com
+              </a>
+            </p>
+            <p style="margin-top:0.75rem;">
+              <a
+                class="btn"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=kuraliyouthclub@gmail.com&su=Contact%20Kurali%20Youth%20Club"
+                target="_blank"
+                rel="noopener"
+              >Open Gmail</a>
+            </p>
+          </div>
+          <div class="card">
+            <h3>Instagram</h3>
+            <p>
+              <a class="contact-link" href="https://instagram.com/official_kurali_youth_club" target="_blank" rel="noopener">
+                @official_kurali_youth_club
+              </a>
+            </p>
+            <p class="note" style="margin-top:0.5rem;">DM us directly for quick replies and updates.</p>
+          </div>
+          <div class="card yellow-top">
+            <h3>Location</h3>
+            <p><strong>Kurali, Punjab, India</strong></p>
+            <p class="note" style="margin-top:0.5rem;">Exact meetup locations shared after registration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--yellow);">Kurali Youth Club</strong>
+        <p class="note" style="color:#cbd5e1; margin-top:0.4rem;">
+          Building a stronger, healthier, and united Kurali together.
+        </p>
+      </div>
+      <div>
+        <strong style="color:#fff;">Connect With Us</strong><br />
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=kuraliyouthclub@gmail.com&su=Contact%20Kurali%20Youth%20Club"
+          target="_blank"
+          rel="noopener"
+        >kuraliyouthclub@gmail.com</a><br />
+        <a href="https://instagram.com/official_kurali_youth_club" target="_blank" rel="noopener">
+          Instagram: @official_kurali_youth_club
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CLUB_GMAIL = "kuraliyouthclub@gmail.com";
+    const form = document.getElementById("regForm");
+    const statusBox = document.getElementById("statusBox");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const contact = document.getElementById("contactInput").value.trim();
+      const wing = document.getElementById("wing").value;
+      const note = document.getElementById("note").value.trim();
+
+      const subject = encodeURIComponent(`Kurali Youth Club Registration - ${name}`);
+      const body = encodeURIComponent(
+        `Hi Kurali Youth Club,\n\nI would like to register for the club.\nName: ${name}\nContact: ${contact}\nPreferred Wing: ${wing}\nMessage: ${note || "None"}`
+      );
+
+      // Direct Gmail compose URL (works even without a default mail app)
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CLUB_GMAIL)}&su=${subject}&body=${body}`;
+      // Backup mailto URL for phones that prefer the native mail app
+      const mailtoUrl = `mailto:${CLUB_GMAIL}?subject=${subject}&body=${body}`;
+
+      window.open(gmailUrl, "_blank", "noopener");
+
+      statusBox.style.display = "block";
+      statusBox.innerHTML =
+        `Opening Gmail for <strong>${name}</strong>. If a new tab was blocked, ` +
+        `<a href="${gmailUrl}" target="_blank" rel="noopener">click here to open Gmail</a> ` +
+        `or <a href="${mailtoUrl}">use your phone's Mail app</a>.`;
+    });
+  </script>
+</body>
+</html>
